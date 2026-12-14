@@ -34,3 +34,26 @@ body{font-size:17px}
   .heading{font-size:clamp(2.35rem,8vw,3.3rem)}
   .channel-name,.social-card h3{font-size:1.48rem}
 }
+
+
+/* Final stronger label zoom — no page/background scaling. */
+.nav a.nav-link{font-size:19px;padding-left:23px;padding-right:23px;height:44px}
+.wordmark{font-size:clamp(4.8rem,17vw,13rem)}
+.hero-text{font-size:clamp(1.3rem,2.5vw,1.65rem)}
+.button{font-size:19px;min-height:56px;padding-left:28px;padding-right:28px}
+.heading{font-size:clamp(2.8rem,6vw,4.7rem)}
+.channel-name,.social-card h3{font-size:1.8rem}
+.channel-blurb,.social-card p,.text-link,.track,.filter{font-size:1.08rem}
+.feature-title{font-size:19px}
+.video-copy h3{font-size:1.35rem}
+.footer{font-size:16px}
+@media(max-width:720px){
+  .nav-pill{gap:2px;padding:4px;max-width:calc(100vw - 12px)}
+  .nav-mark{width:30px;height:30px}
+  .nav a.nav-link{font-size:14px;height:36px;padding-left:9px;padding-right:9px}
+  .wordmark{font-size:clamp(4.1rem,16vw,6.5rem)}
+  .hero-text{font-size:1.22rem}
+  .button{font-size:16px;min-height:52px;padding-left:22px;padding-right:22px}
+  .heading{font-size:clamp(2.5rem,8.5vw,3.6rem)}
+  .channel-name,.social-card h3{font-size:1.55rem}
+}
