@@ -68,3 +68,27 @@ button,a{-webkit-tap-highlight-color:transparent}
  .hero-portrait{width:185px}.hero h1{font-size:59px}.hero-copy>p{font-size:16px}.hero-actions{gap:9px}.button{min-height:54px;padding:14px 17px;font-size:13px}.portrait-caption{right:-29%;font-size:8px}.social-open{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* Frost-glass title accent and layered motion */
+.hero h1:after{
+ content:"";
+ position:absolute;
+ z-index:2;
+ width:clamp(72px,12vw,118px);
+ aspect-ratio:1;
+ left:17%;
+ top:16%;
+ border-radius:50%;
+ pointer-events:none;
+ background:
+   radial-gradient(ellipse at 32% 24%,rgba(255,255,255,.88) 0 4%,rgba(218,237,255,.55) 10%,transparent 31%),
+   radial-gradient(ellipse at 64% 72%,rgba(112,160,232,.42),rgba(40,77,145,.22) 47%,rgba(219,237,255,.16) 67%,transparent 72%);
+ border:1px solid rgba(224,240,255,.48);
+ box-shadow:inset -10px -12px 24px rgba(4,22,65,.34),inset 8px 8px 22px rgba(255,255,255,.2),0 12px 28px rgba(5,20,57,.26),0 0 26px rgba(177,211,255,.18);
+ backdrop-filter:blur(1px);
+ animation:ice-hover 7s ease-in-out infinite;
+}
+.site-bg:before{animation:star-drift 42s linear infinite,star-twinkle 5s ease-in-out infinite alternate}
+@keyframes ice-hover{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+@keyframes star-twinkle{from{opacity:.2}to{opacity:.46}}
+@media(max-width:760px){.hero h1:after{width:clamp(64px,13vw,96px);left:17%;top:17%}}
