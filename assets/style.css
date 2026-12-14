@@ -13,3 +13,24 @@ body{font-size:17px}
 .button{font-size:15px;min-height:52px;padding-left:24px;padding-right:24px}
 .hero-text,.lede,.release-copy p{font-size:clamp(1.08rem,1.8vw,1.3rem)}
 @media(max-width:720px){.wordmark{font-size:clamp(3.5rem,14vw,5.6rem)}.nav a.nav-link{font-size:13px;padding-left:12px;padding-right:12px}.nav-pill{max-width:calc(100vw - 16px)}.heading{font-size:clamp(2.1rem,7vw,3rem)}.channel-name,.social-card h3{font-size:1.35rem}.button{font-size:14px;min-height:50px;padding-left:20px;padding-right:20px}.hero-text,.lede,.release-copy p{font-size:1.08rem}}
+
+
+/* Stronger text-only zoom: preserve all backgrounds, cards, and animation layers. */
+.nav a.nav-link{font-size:17px;padding-left:21px;padding-right:21px}
+.wordmark{font-size:clamp(4.4rem,15.5vw,12rem)}
+.hero-text{font-size:clamp(1.2rem,2.2vw,1.5rem)}
+.button{font-size:17px}
+.heading{font-size:clamp(2.5rem,5.3vw,4.2rem)}
+.channel-name,.social-card h3{font-size:1.6rem}
+.channel-blurb,.social-card p,.text-link,.track,.filter{font-size:1rem}
+.feature-title{font-size:17px}
+.video-copy h3{font-size:1.2rem}
+.footer{font-size:15px}
+@media(max-width:720px){
+  .nav a.nav-link{font-size:14px;padding-left:13px;padding-right:13px}
+  .wordmark{font-size:clamp(3.9rem,15vw,6rem)}
+  .hero-text{font-size:1.18rem}
+  .button{font-size:15px}
+  .heading{font-size:clamp(2.35rem,8vw,3.3rem)}
+  .channel-name,.social-card h3{font-size:1.48rem}
+}
