@@ -201,3 +201,11 @@ footer{width:min(1120px,calc(100% - 48px));margin:auto;border-top:1px solid #b9d
 .wordmark .water-sweep{top:-.43em;left:-10%;width:clamp(42px,6vw,72px);height:.58em;border-radius:52% 48% 62% 38%/45% 50% 50% 55%;transform-origin:50% 50%}
 @keyframes waterSweep{0%{left:-10%;transform:rotate(-15deg) scale(.88,.82)}9%{transform:rotate(-10deg) scale(1,.94)}22%{transform:rotate(4deg) scale(1.08,.9)}38%{left:108%;transform:rotate(12deg) scale(.94,1.06)}46%{left:108%;transform:rotate(7deg) scale(1.02,.92)}65%{transform:rotate(-3deg) scale(.96,1.04)}82%,100%{left:-10%;transform:rotate(-15deg) scale(.88,.82)}}
 @media(max-width:600px){.wordmark .water-sweep{top:-.4em;width:clamp(38px,8vw,54px);height:.54em}}
+
+
+/* Restore the reference-style staged hero entrance */
+.hero .wordmark{opacity:0;animation:rise 1.4s .25s both}
+.hero .hero-text{opacity:0;animation:rise 1.4s .5s both}
+.hero .hero-actions{opacity:0;animation:fade 1.4s .75s both}
+.hero .hero-foot{opacity:0;animation:fade 1.4s .9s both}
+@media(prefers-reduced-motion:reduce){.hero .wordmark,.hero .hero-text,.hero .hero-actions,.hero .hero-foot{opacity:1;animation:none}}
