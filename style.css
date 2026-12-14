@@ -170,3 +170,7 @@ footer{width:min(1120px,calc(100% - 48px));margin:auto;border-top:1px solid #b9d
 @keyframes slowSpin{to{transform:rotate(360deg)}}
 @media(max-width:760px){.hero{min-height:90svh;padding:120px 18px 75px}.wordmark{font-size:clamp(3.3rem,14vw,6rem)}.channels{grid-template-columns:1fr;grid-template-rows:none}.channel,.channel-frosty{grid-row:auto;min-height:260px}.channel-frosty{min-height:350px}.channel-art{min-height:260px}.feature{aspect-ratio:4/4.2}.feature-art strong{font-size:clamp(2.8rem,13vw,5rem)}.single{grid-template-columns:1fr;gap:16px}.single-art{max-height:360px}.single-text{padding:14px 8px 20px}.music-body{grid-template-columns:1fr;gap:28px}.music-cover{width:150px;height:150px}.tracks{padding:8px}.tracks a{padding:13px 10px}.footer{flex-direction:column;align-items:center;text-align:center}.footer ul{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.water-sweep{animation:none;display:none}.channel-art:before,.channel-art:after{animation:none}}
+
+.hero .wordmark{position:relative;z-index:2;margin:12px 0 6px;font-size:min(18vw,25svh,190px);font-weight:800;line-height:1.08;letter-spacing:-.075em;white-space:nowrap;color:#dfe9ff;text-shadow:0 0 55px #bcd2ff24;opacity:1;animation:none;background:none;filter:none}
+.hero .hero-text{opacity:1;animation:none;margin:0 auto}
+@media(max-width:760px){.hero .wordmark{font-size:clamp(3.3rem,14vw,6rem)}}
