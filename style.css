@@ -103,3 +103,10 @@ footer{width:min(1120px,calc(100% - 48px));margin:auto;border-top:1px solid #b9d
 @media(max-width:700px){.subpage{width:calc(100% - 34px);padding-top:145px}.page-intro h1{font-size:clamp(42px,10vw,64px)}.page-intro p{font-size:14px}.social-row{gap:12px;padding:14px}.social-symbol{width:47px;height:47px;font-size:23px}.social-detail strong{font-size:17px}.social-action{font-size:9px}.updates-grid{grid-template-columns:1fr}.tile-art{height:190px}}
 @media(max-width:370px){.social-action{display:none}}
 @view-transition{navigation:auto}
+
+/* Water bead travels across the wordmark, above the lettering */
+.water-sweep{left:-10%;top:-.48em;width:clamp(42px,6vw,72px);height:.62em;border-radius:52% 48% 62% 38%/45% 50% 50% 55%;background:radial-gradient(ellipse at 29% 20%,#fff 0 3%,#ffffffed 7%,#e7f1ffb8 16%,#9db9e75c 34%,#46699b36 62%,#fff7 78%,#ffffff18 88%,transparent 100%);border:1px solid #e7f1ffb0;box-shadow:inset 4px 3px 7px #fff9,inset -6px -5px 10px #071329bd,0 3px 16px #cbdcff55;filter:drop-shadow(0 1px 2px #d8e8ff4a);animation:waterSweep 7.5s cubic-bezier(.42,0,.58,1) infinite}
+.water-sweep:before{content:"";position:absolute;left:22%;top:13%;width:28%;height:19%;border-radius:50%;background:#fff;filter:blur(1px);opacity:.88;transform:rotate(-24deg)}
+.water-sweep:after{content:"";position:absolute;right:-9%;bottom:13%;width:23%;height:18%;border-radius:50%;background:#b8d1f65c;filter:blur(2px)}
+@keyframes waterSweep{0%{left:-10%;transform:rotate(-15deg) scale(.88,.82)}9%{transform:rotate(-10deg) scale(1,.94)}22%{transform:rotate(4deg) scale(1.08,.9)}38%{left:108%;transform:rotate(12deg) scale(.94,1.06)}46%{left:108%;transform:rotate(7deg) scale(1.02,.92)}65%{transform:rotate(-3deg) scale(.96,1.04)}82%,100%{left:-10%;transform:rotate(-15deg) scale(.88,.82)}}
+@media(max-width:600px){.water-sweep{top:-.42em;width:clamp(38px,8vw,54px);height:.58em}}
