@@ -170,3 +170,50 @@ button,a{-webkit-tap-highlight-color:transparent}
  .hero-actions{margin-top:31px;gap:9px}
  .button{min-height:52px;padding:14px 17px;font-size:13px}
 }
+
+/* Frost-inspired chunky display wordmark + animated water lens */
+.hero h1{
+  font-family:"Lilita One",Manrope,sans-serif;
+  font-weight:400;
+  letter-spacing:-.035em;
+}
+.hero h1:after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  width:112px;
+  height:112px;
+  left:7%;
+  top:9%;
+  border-radius:48% 52% 51% 49% / 46% 48% 52% 54%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 27% 18%,rgba(255,255,255,.98) 0 2.5%,rgba(245,250,255,.58) 6%,transparent 20%),
+    radial-gradient(ellipse at 38% 32%,rgba(255,255,255,.24),transparent 34%),
+    radial-gradient(ellipse at 72% 80%,rgba(8,29,79,.45),transparent 47%),
+    radial-gradient(ellipse at 52% 52%,rgba(151,190,247,.2) 0%,rgba(214,234,255,.08) 55%,rgba(255,255,255,.28) 68%,rgba(160,196,248,.18) 73%,transparent 78%);
+  border:1.5px solid rgba(232,244,255,.62);
+  box-shadow:
+    inset 4px 5px 10px rgba(255,255,255,.34),
+    inset -13px -15px 24px rgba(3,18,55,.45),
+    inset 0 0 15px rgba(177,211,255,.25),
+    0 8px 22px rgba(3,17,52,.27),
+    0 0 25px rgba(188,219,255,.17);
+  -webkit-backdrop-filter:blur(1.5px) saturate(1.85);
+  backdrop-filter:blur(1.5px) saturate(1.85);
+  animation:water-lens 5.8s ease-in-out infinite;
+}
+@keyframes water-lens{
+  0%,100%{transform:translate3d(0,0,0) rotate(-7deg) scale(1);border-radius:48% 52% 51% 49% / 46% 48% 52% 54%}
+  25%{transform:translate3d(1px,-5px,0) rotate(-2deg) scale(1.025);border-radius:51% 49% 48% 52% / 49% 45% 55% 51%}
+  55%{transform:translate3d(-1px,-9px,0) rotate(5deg) scale(.985);border-radius:47% 53% 53% 47% / 52% 49% 51% 48%}
+  80%{transform:translate3d(1px,-3px,0) rotate(1deg) scale(1.015)}
+}
+@media(max-width:760px){
+  .hero h1{font-size:clamp(70px,18.5vw,88px);letter-spacing:-.04em}
+  .hero h1:after{width:100px;height:100px;left:3%;top:5%}
+}
+@media(max-width:390px){
+  .hero h1{font-size:68px;letter-spacing:-.045em}
+  .hero h1:after{width:92px;height:92px;left:2%;top:5%}
+}
