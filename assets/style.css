@@ -85,3 +85,23 @@ body{font-size:19px}
   .heading{font-size:clamp(2.7rem,9vw,3.8rem)}
   .channel-name,.social-card h3{font-size:1.65rem}
 }
+
+
+/* Homepage hero: match the larger, balanced mobile proportions of the Frosty reference. */
+@media(max-width:720px){
+  .hero{min-height:100svh;padding:120px 18px 72px;gap:0}
+  .hero-pfp{width:clamp(158px,23svh,184px);height:clamp(158px,23svh,184px);padding:5px}
+  .wordmark{font-size:clamp(5.8rem,25vw,10rem);line-height:.94;letter-spacing:-.08em;margin-top:24px}
+  .hero-text{max-width:29ch;margin-top:28px;font-size:clamp(1.2rem,4.6vw,1.45rem);line-height:1.5}
+  .hero-actions{width:100%;max-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+  .hero-actions .button{width:100%;min-height:58px;padding:0 12px;font-size:clamp(14px,3.8vw,17px);white-space:nowrap}
+  .nav-pill{gap:4px;padding:5px;max-width:calc(100vw - 24px)}
+  .nav-mark{width:38px;height:38px}
+  .nav a.nav-link{height:40px;padding:0 13px;font-size:14px}
+}
+@media(min-width:721px){
+  .hero-pfp{width:clamp(150px,16vw,190px);height:clamp(150px,16vw,190px)}
+  .wordmark{font-size:clamp(6rem,15vw,12rem)}
+  .hero-text{font-size:clamp(1.25rem,2.2vw,1.55rem)}
+  .hero-actions .button{min-height:58px;padding:0 28px;font-size:17px}
+}
