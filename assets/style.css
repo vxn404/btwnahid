@@ -69,3 +69,19 @@ body{font-size:17px}
   .wordmark{font-size:clamp(4.5rem,20vw,8.5rem);letter-spacing:-.078em}
   .hero-text{font-size:clamp(1.18rem,4.5vw,1.45rem);margin-top:24px}
 }
+
+
+/* Overall content zoom: enlarge the site UI and typography, not the profile photo or fixed background. */
+html{font-size:19px}
+body{font-size:19px}
+.hero-pfp{width:clamp(92px,14svh,150px);height:clamp(92px,14svh,150px)}
+@media(max-width:720px){
+  html,body{font-size:18px}
+  .hero-pfp{width:clamp(92px,14svh,150px);height:clamp(92px,14svh,150px)}
+  .wordmark{font-size:clamp(4.8rem,22vw,8.8rem)}
+  .hero-text{font-size:1.3rem}
+  .nav a.nav-link{font-size:15px}
+  .button{font-size:17px;min-height:56px}
+  .heading{font-size:clamp(2.7rem,9vw,3.8rem)}
+  .channel-name,.social-card h3{font-size:1.65rem}
+}
