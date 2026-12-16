@@ -47,7 +47,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uSize.y*uDpr-gl_FragCoord.y)/uDpr;float t
  const images=[...document.querySelectorAll('img[data-social-avatar]')];
  if(!images.length)return;
  const placeholder='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%23181818%22/%3E%3Ccircle cx=%2250%22 cy=%2237%22 r=%2217%22 fill=%22%23888888%22/%3E%3Cpath d=%22M18 91c2-22 14-33 32-33s30 11 32 33%22 fill=%22%23888888%22/%3E%3C/svg%3E';
- const refreshEvery=65*60*1000;
+ const refreshEvery=12*60*60*1000+5*60*1000;
  images.forEach(img=>{
   if(img.dataset.socialAvatar==='discord'){
    const id=img.dataset.discordUserId;
