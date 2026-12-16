@@ -40,19 +40,35 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uSize.y*uDpr-gl_FragCoord.y)/uDpr;float t
  window.addEventListener('beforeunload',()=>{stopped=true;cancelAnimationFrame(raf);observer.disconnect();ro.disconnect()},{once:true});
 })();
 
-/* Resolve the Discord avatar from Lanyard's opted-in user payload.
-   Never substitute the site's personal profile photo for a Discord avatar. */
+/* Live Discord avatar lookup by User ID.
+   Refresh the profile hash periodically so a changed Discord PFP appears automatically. */
 (()=> {
  const img=document.querySelector('[data-discord-user-id="1476196770693251233"]');
  if(!img)return;
  const id=img.dataset.discordUserId;
- fetch('https://api.lanyard.rest/v1/users/'+id,{headers:{Accept:'application/json'}})
-  .then(response=>{if(!response.ok)throw new Error('Lanyard user not available');return response.json()})
-  .then(payload=>{
-   const user=payload&&payload.success&&payload.data&&payload.data.discord_user;
-   if(!user||!user.avatar)return;
-   const animated=user.avatar.startsWith('a_');
-   img.src='https://cdn.discordapp.com/avatars/'+id+'/'+user.avatar+'.'+(animated?'gif':'png')+'?size=256';
-  })
-  .catch(()=>{ /* Keep the ID-based avatar endpoint; do not show an unrelated photo. */ });
+ let lastHash='';
+ let requestRunning=false;
+ async function refreshDiscordAvatar(){
+  if(requestRunning)return;
+  requestRunning=true;
+  try{
+   const response=await fetch('https://pfpgrab.com/api/v1/users/'+encodeURIComponent(id)+'?size=128',{cache:'no-store',headers:{Accept:'application/json'}});
+   const profile=await response.json();
+   if(!response.ok)throw new Error(profile?.error?.code||'Discord profile lookup failed');
+   const avatar=profile&&profile.avatar;
+   if(avatar&&avatar.url&&avatar.hash!==lastHash){
+    lastHash=avatar.hash;
+    img.src=avatar.url;
+    img.alt=(profile.display_name||profile.username||'Discord')+' profile picture';
+   }else if(avatar&&avatar.is_default&&avatar.url){
+    img.src=avatar.url;
+   }
+  }catch(error){
+   /* Keep the neutral Discord placeholder if the lookup is temporarily unavailable. */
+  }finally{
+   requestRunning=false;
+  }
+ }
+ refreshDiscordAvatar();
+ window.setInterval(refreshDiscordAvatar,11*60*1000);
 })();
