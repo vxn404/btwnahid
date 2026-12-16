@@ -18,19 +18,15 @@ export default async function handler(req, res) {
     });
     if (!response.ok) throw new Error("Profile page unavailable");
     const html = await response.text();
-    const tags = [...html.matchAll(/<meta\\b[^>]*(?:property|name)=["'](?:og:image|twitter:image)["'][^>]*>/gi)];
+    const tags = [...html.matchAll(/<meta\b[^>]*(?:property|name)=["'](?:og:image|twitter:image)["'][^>]*>/gi)];
     let image = "";
     for (const match of tags) {
       const tag = match[0];
       const content = tag.match(/content=["']([^"']+)["']/i);
-      if (content && /^https:\\/\\//i.test(content[1])) {
+      if (content && /^https:\/\//i.test(content[1])) {
         image = content[1].replace(/&amp;/g, "&").replace(/\\u0026/g, "&");
         break;
       }
-    }
-    if (!image) {
-      const fallback = html.match(/https?:\\?\\?["']?[^"'\\s<>]+(?:cdninstagram|tiktokcdn|fbcdn)[^"'\\s<>]+/i);
-      if (fallback) image = fallback[0].replace(/\\u0026/g, "&");
     }
     if (!image) throw new Error("Public avatar not exposed by this profile page");
     res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300, stale-while-revalidate=600");
