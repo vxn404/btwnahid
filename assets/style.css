@@ -228,3 +228,7 @@ body{background:transparent;color:#f5f5f5;font-family:Inter,Arial,sans-serif}
 }
 
 
+
+/* Avoid showing the liquid canvas mid-initialization on page refresh. */
+.hero:not([data-liquid="on"]) .hero-canvas{opacity:0}
+.hero[data-liquid="on"] .hero-canvas{opacity:1;transition:opacity .18s ease-out}
