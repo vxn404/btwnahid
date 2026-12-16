@@ -39,3 +39,20 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uSize.y*uDpr-gl_FragCoord.y)/uDpr;float t
  document.addEventListener('visibilitychange',onVisibility);hero.addEventListener('pointermove',onMove);hero.addEventListener('pointerleave',onLeave);const ro=new ResizeObserver(()=>{resize();});ro.observe(hero);document.fonts.ready.then(()=>{if(stopped)return;resize();start=last=performance.now()/1000;initialized=true;if(visible&&!document.hidden&&!raf)raf=requestAnimationFrame(frame)});
  window.addEventListener('beforeunload',()=>{stopped=true;cancelAnimationFrame(raf);observer.disconnect();ro.disconnect()},{once:true});
 })();
+
+/* Resolve the Discord avatar from Lanyard's opted-in user payload.
+   Never substitute the site's personal profile photo for a Discord avatar. */
+(()=> {
+ const img=document.querySelector('[data-discord-user-id="1476196770693251233"]');
+ if(!img)return;
+ const id=img.dataset.discordUserId;
+ fetch('https://api.lanyard.rest/v1/users/'+id,{headers:{Accept:'application/json'}})
+  .then(response=>{if(!response.ok)throw new Error('Lanyard user not available');return response.json()})
+  .then(payload=>{
+   const user=payload&&payload.success&&payload.data&&payload.data.discord_user;
+   if(!user||!user.avatar)return;
+   const animated=user.avatar.startsWith('a_');
+   img.src='https://cdn.discordapp.com/avatars/'+id+'/'+user.avatar+'.'+(animated?'gif':'png')+'?size=256';
+  })
+  .catch(()=>{ /* Keep the ID-based avatar endpoint; do not show an unrelated photo. */ });
+})();
