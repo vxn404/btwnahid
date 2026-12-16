@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=liquid-layer-fix-2">
+<link rel="stylesheet" href="assets/style.css?v=liquid-start-fix-3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a><div class="sky"><canvas id="stars"></canvas></div>
@@ -50,7 +50,7 @@
 <section class="end-note reveal"><p>Thanks for stopping by.</p><span>MORE TO COME.</span></section>
 </div></main>
 <footer class="footer"><div class="wrap footer-inner"><span>© 2026 Nahid. Made by Nahid.</span><span class="visitor-label">Visitors · <b>----</b></span></div></footer>
-<script src="assets/app.js?v=liquid-layer-fix-2" defer></script>
+<script src="assets/app.js?v=liquid-start-fix-3" defer></script>
 <script>
 (()=>{const toggle=document.getElementById('anime-toggle'),list=document.getElementById('anime-list');toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));list.hidden=!open;toggle.textContent=open?'VIEW LESS ↑':'VIEW MORE ↓'});const links=[...document.querySelectorAll('.nav-link')],sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const active=a.hash==='#'+e.target.id;if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>io.observe(s));})();
 </script>
