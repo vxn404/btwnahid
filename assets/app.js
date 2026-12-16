@@ -40,59 +40,45 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uSize.y*uDpr-gl_FragCoord.y)/uDpr;float t
  window.addEventListener('beforeunload',()=>{stopped=true;cancelAnimationFrame(raf);observer.disconnect();ro.disconnect()},{once:true});
 })();
 
-/* Live profile pictures for every social card.
-   Instagram/TikTok/Facebook use Unavatar's public profile-avatar endpoints.
-   Discord uses the public profile lookup by the supplied Discord user ID. */
-(()=> {
+/* Live public profile pictures: the API refreshes Instagram, TikTok and Facebook
+   metadata on the same origin; Discord keeps its public ID lookup. */
+(()=>{
  const images=[...document.querySelectorAll('img[data-social-avatar]')];
  if(!images.length)return;
  const placeholder='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%23181818%22/%3E%3Ccircle cx=%2250%22 cy=%2237%22 r=%2217%22 fill=%22%23888888%22/%3E%3Cpath d=%22M18 91c2-22 14-33 32-33s30 11 32 33%22 fill=%22%23888888%22/%3E%3C/svg%3E';
- const refreshEvery=12*60*60*1000+5*60*1000;
+ const refreshImage=async(img)=>{
+  const platform=img.dataset.socialAvatar;
+  if(!['instagram','tiktok','facebook'].includes(platform))return;
+  try{
+   const response=await fetch('/api/avatar?platform='+encodeURIComponent(platform),{cache:'no-store',headers:{Accept:'application/json'}});
+   if(!response.ok)throw new Error('Avatar refresh unavailable');
+   const data=await response.json();
+   if(data.image&&data.image!==img.dataset.currentAvatar){
+    img.dataset.currentAvatar=data.image;
+    img.src=data.image;
+   }
+  }catch(error){/* Keep the last known working profile image. */}
+ };
  images.forEach(img=>{
   if(img.dataset.socialAvatar==='discord'){
-   const id=img.dataset.discordUserId;
-   let lastHash='';
-   let busy=false;
+   const id=img.dataset.discordUserId;let busy=false,lastHash='';
    async function refreshDiscord(){
-    if(busy)return;
-    busy=true;
+    if(busy)return;busy=true;
     try{
      const response=await fetch('https://pfpgrab.com/api/v1/users/'+encodeURIComponent(id)+'?size=128',{cache:'no-store',headers:{Accept:'application/json'}});
-     const profile=await response.json();
-     if(!response.ok)throw new Error('Discord profile lookup unavailable');
+     const profile=await response.json();if(!response.ok)throw new Error('Discord avatar unavailable');
      const avatar=profile&&profile.avatar;
-     if(avatar&&avatar.url&&avatar.hash!==lastHash){
-      lastHash=avatar.hash;
-      img.src=avatar.url;
-      img.alt=(profile.display_name||profile.username||'Discord')+' profile picture';
-     }else if(avatar&&avatar.is_default&&avatar.url){
-      img.src=avatar.url;
-     }
-    }catch(error){
-     if(!img.dataset.avatarLoaded)img.src=placeholder;
-    }finally{busy=false;}
+     if(avatar&&avatar.url&&avatar.hash!==lastHash){lastHash=avatar.hash;img.src=avatar.url;img.alt=(profile.display_name||profile.username||'Discord')+' profile picture';}
+     else if(avatar&&avatar.is_default&&avatar.url)img.src=avatar.url;
+    }catch(error){if(!img.dataset.avatarLoaded)img.src=placeholder;}
+    finally{busy=false;}
    }
-   img.addEventListener('load',()=>{img.dataset.avatarLoaded='1';},{once:false});
-   refreshDiscord();
-   window.setInterval(refreshDiscord,11*60*1000);
+   img.addEventListener('load',()=>{img.dataset.avatarLoaded='1';});
+   refreshDiscord();window.setInterval(refreshDiscord,11*60*1000);
    return;
   }
-  const original=img.getAttribute('src');
-  if(!original)return;
-  img.addEventListener('error',()=>{
-   if(img.dataset.avatarFailed)return;
-   img.dataset.avatarFailed='1';
-   img.src=placeholder;
-  });
-  img.addEventListener('load',()=>{
-   if(img.src.startsWith('https://unavatar.io/'))img.dataset.avatarFailed='';
-  });
-  /* Re-request after the provider's one-hour cache window so changed profile
-     pictures are picked up without replacing them with the site's own photo. */
-  window.setInterval(()=>{
-   if(document.hidden)return;
-   img.dataset.avatarFailed='';
-   img.src=original+'#refresh='+Date.now();
-  },refreshEvery);
+  img.addEventListener('error',()=>{if(!img.dataset.avatarFailed){img.dataset.avatarFailed='1';img.src=placeholder;}});
+  refreshImage(img);
+  window.setInterval(()=>{if(!document.hidden)refreshImage(img);},5*60*1000);
  });
 })();
