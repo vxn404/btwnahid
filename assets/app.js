@@ -40,35 +40,59 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uSize.y*uDpr-gl_FragCoord.y)/uDpr;float t
  window.addEventListener('beforeunload',()=>{stopped=true;cancelAnimationFrame(raf);observer.disconnect();ro.disconnect()},{once:true});
 })();
 
-/* Live Discord avatar lookup by User ID.
-   Refresh the profile hash periodically so a changed Discord PFP appears automatically. */
+/* Live profile pictures for every social card.
+   Instagram/TikTok/Facebook use Unavatar's public profile-avatar endpoints.
+   Discord uses the public profile lookup by the supplied Discord user ID. */
 (()=> {
- const img=document.querySelector('[data-discord-user-id="1476196770693251233"]');
- if(!img)return;
- const id=img.dataset.discordUserId;
- let lastHash='';
- let requestRunning=false;
- async function refreshDiscordAvatar(){
-  if(requestRunning)return;
-  requestRunning=true;
-  try{
-   const response=await fetch('https://pfpgrab.com/api/v1/users/'+encodeURIComponent(id)+'?size=128',{cache:'no-store',headers:{Accept:'application/json'}});
-   const profile=await response.json();
-   if(!response.ok)throw new Error(profile?.error?.code||'Discord profile lookup failed');
-   const avatar=profile&&profile.avatar;
-   if(avatar&&avatar.url&&avatar.hash!==lastHash){
-    lastHash=avatar.hash;
-    img.src=avatar.url;
-    img.alt=(profile.display_name||profile.username||'Discord')+' profile picture';
-   }else if(avatar&&avatar.is_default&&avatar.url){
-    img.src=avatar.url;
+ const images=[...document.querySelectorAll('img[data-social-avatar]')];
+ if(!images.length)return;
+ const placeholder='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%23181818%22/%3E%3Ccircle cx=%2250%22 cy=%2237%22 r=%2217%22 fill=%22%23888888%22/%3E%3Cpath d=%22M18 91c2-22 14-33 32-33s30 11 32 33%22 fill=%22%23888888%22/%3E%3C/svg%3E';
+ const refreshEvery=65*60*1000;
+ images.forEach(img=>{
+  if(img.dataset.socialAvatar==='discord'){
+   const id=img.dataset.discordUserId;
+   let lastHash='';
+   let busy=false;
+   async function refreshDiscord(){
+    if(busy)return;
+    busy=true;
+    try{
+     const response=await fetch('https://pfpgrab.com/api/v1/users/'+encodeURIComponent(id)+'?size=128',{cache:'no-store',headers:{Accept:'application/json'}});
+     const profile=await response.json();
+     if(!response.ok)throw new Error('Discord profile lookup unavailable');
+     const avatar=profile&&profile.avatar;
+     if(avatar&&avatar.url&&avatar.hash!==lastHash){
+      lastHash=avatar.hash;
+      img.src=avatar.url;
+      img.alt=(profile.display_name||profile.username||'Discord')+' profile picture';
+     }else if(avatar&&avatar.is_default&&avatar.url){
+      img.src=avatar.url;
+     }
+    }catch(error){
+     if(!img.dataset.avatarLoaded)img.src=placeholder;
+    }finally{busy=false;}
    }
-  }catch(error){
-   /* Keep the neutral Discord placeholder if the lookup is temporarily unavailable. */
-  }finally{
-   requestRunning=false;
+   img.addEventListener('load',()=>{img.dataset.avatarLoaded='1';},{once:false});
+   refreshDiscord();
+   window.setInterval(refreshDiscord,11*60*1000);
+   return;
   }
- }
- refreshDiscordAvatar();
- window.setInterval(refreshDiscordAvatar,11*60*1000);
+  const original=img.getAttribute('src');
+  if(!original)return;
+  img.addEventListener('error',()=>{
+   if(img.dataset.avatarFailed)return;
+   img.dataset.avatarFailed='1';
+   img.src=placeholder;
+  });
+  img.addEventListener('load',()=>{
+   if(img.src.startsWith('https://unavatar.io/'))img.dataset.avatarFailed='';
+  });
+  /* Re-request after the provider's one-hour cache window so changed profile
+     pictures are picked up without replacing them with the site's own photo. */
+  window.setInterval(()=>{
+   if(document.hidden)return;
+   img.dataset.avatarFailed='';
+   img.src=original+'#refresh='+Date.now();
+  },refreshEvery);
+ });
 })();
