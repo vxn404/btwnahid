@@ -105,3 +105,98 @@ body{font-size:19px}
   .hero-text{font-size:clamp(1.25rem,2.2vw,1.55rem)}
   .hero-actions .button{min-height:58px;padding:0 28px;font-size:17px}
 }
+
+
+/* Nahid homepage rebuild — monochrome Frosty-inspired layout */
+:root{--bg:#050505;--ink:#f5f5f5;--muted:#999;--frost:#ddd;--gutter:clamp(20px,5vw,72px);--radius:24px}
+html{background:#050505;color-scheme:dark;scroll-padding-top:100px}
+body{background:transparent;color:#f5f5f5;font-family:Inter,Arial,sans-serif}
+.sky{background:radial-gradient(ellipse at 50% 5%,#25252555,transparent 48%),#050505}
+.nav-pill{background:#111c;border:1px solid #ffffff20;box-shadow:0 10px 40px #0009;padding:6px;max-width:calc(100vw - 24px)}
+.nav ul{gap:3px}
+.nav a.nav-link{height:42px;padding:0 18px;color:#aaa;font-size:14px;transition:color .3s,background .3s}
+.nav a.nav-link[aria-current=page],.nav a.nav-link:hover{background:#fff;color:#080808}
+.hero{min-height:100svh;padding-top:120px}
+.hero:before{background:radial-gradient(ellipse,#fff0,transparent 68%)}
+.hero-pfp{border:1px solid #ffffff55;background:#ffffff0b;box-shadow:0 0 75px -20px #ffffff40}
+.wordmark{background:linear-gradient(180deg,#fff 15%,#aaa 100%);background-clip:text}
+.hero-text{color:#aaa}
+.button{background:#ffffff0b;border-color:#ffffff28;color:#eee}
+.button:hover{background:#ffffff18;border-color:#ffffff70}
+.button-bright{background:#f2f2f2;color:#090909;border-color:#fff}
+.button-bright:hover{background:#fff}
+.hero-hint{position:absolute;bottom:28px;color:#777;font-size:10px;letter-spacing:.24em}
+.section{margin-top:clamp(105px,14vw,170px);scroll-margin-top:105px}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:#888}
+.heading{color:#f5f5f5;font-weight:650}
+.dot{color:#888}
+.lede{color:#999}
+.glass{background:linear-gradient(145deg,#ffffff0d,#ffffff04);border:1px solid #ffffff18;box-shadow:inset 0 1px #ffffff0a,0 18px 50px -25px #000}
+.about-panel{border-radius:var(--radius);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1.1fr 1fr;gap:45px}
+.about-copy h3{font-size:clamp(1.7rem,3vw,2.6rem);letter-spacing:-.05em;margin-bottom:16px}
+.about-copy p,.about-facts p{color:#aaa;line-height:1.8}
+.about-facts{display:grid;gap:20px}
+.about-facts>div{border-bottom:1px solid #ffffff17;padding-bottom:14px}
+.about-facts span,.project-top{font-size:10px;letter-spacing:.17em;color:#777}
+.about-facts p{margin-top:6px}
+.social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.social-card{min-height:150px;padding:24px;border-radius:var(--radius);background:#ffffff08}
+.social-card:hover{transform:translateY(-4px);border-color:#ffffff55}
+.social-icon{width:54px;height:54px;border-radius:17px;background:#ffffff0b;border:1px solid #ffffff22;color:#eee}
+.social-card h3{font-size:1.35rem}
+.social-card p{color:#999;margin:2px 0 10px}
+.social-open{font-size:9px;letter-spacing:.14em;color:#777}
+.feed-note{margin-top:16px;color:#666;font-size:12px}
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.skill-card{padding:24px;border-radius:20px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}
+.skill-number{font-size:10px;color:#777;letter-spacing:.14em}
+.skill-card h3{font-size:clamp(1rem,1.7vw,1.35rem);font-weight:550;letter-spacing:-.03em}
+.skill-line{height:2px;background:#ffffff18;margin-top:18px;overflow:hidden}
+.skill-line span{display:block;width:100%;height:100%;background:#aaa;opacity:.55}
+.anime-panel{border-radius:var(--radius);padding:clamp(20px,3vw,34px)}
+.anime-top{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.anime-top>div{display:grid;gap:4px}
+.anime-top strong{font-size:1.35rem;font-weight:600}
+.anime-top span{font-size:12px;color:#888}
+.text-link{background:none;border:0;color:#eee;cursor:pointer;font:600 11px Inter,sans-serif;letter-spacing:.12em;white-space:nowrap}
+.text-link:hover{color:#aaa}
+.anime-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin-top:24px;border-top:1px solid #ffffff18}
+.anime-list[hidden]{display:none}
+.anime-list li{display:flex;align-items:baseline;gap:13px;padding:11px 0;border-bottom:1px solid #ffffff12;color:#ccc;font-size:13px;line-height:1.5}
+.anime-list li span{font-size:10px;color:#666;font-variant-numeric:tabular-nums}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project-card{display:flex;flex-direction:column;min-height:230px;padding:26px;border-radius:var(--radius);transition:transform .35s,border-color .35s}
+.project-card:hover{transform:translateY(-4px);border-color:#ffffff55}
+.project-top{display:flex;justify-content:space-between}
+.project-top span:last-child{font-size:17px;color:#bbb}
+.project-card h3{font-size:clamp(2.2rem,4vw,3.5rem);letter-spacing:-.07em;margin-top:auto}
+.project-card p{color:#999;font-size:14px;margin-top:4px}
+.project-url{font-size:11px;color:#777;margin-top:20px}
+.end-note{padding:clamp(70px,10vw,120px) 0}
+.end-note p{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.06em}
+.end-note>span{display:block;margin-top:12px;color:#666;font-size:10px;letter-spacing:.2em}
+.footer{border-color:#ffffff18;color:#777}
+.visitor-label b{font-weight:500;color:#aaa}
+@media(max-width:720px){
+ .nav{top:max(12px,env(safe-area-inset-top))}
+ .nav-pill{width:max-content;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+ .nav-pill::-webkit-scrollbar{display:none}
+ .nav a.nav-link{height:38px;padding:0 11px;font-size:12px}
+ .hero{min-height:100svh;padding-top:110px}
+ .hero-pfp{width:clamp(120px,19svh,158px);height:clamp(120px,19svh,158px)}
+ .wordmark{font-size:clamp(5rem,21vw,7.8rem);margin-top:22px}
+ .hero-text{font-size:1.1rem;margin-top:20px}
+ .hero-actions{display:flex;max-width:420px;gap:10px;margin-top:28px}
+ .hero-actions .button{min-height:50px;font-size:13px;padding:0 16px}
+ .about-panel{grid-template-columns:1fr;gap:28px}
+ .social-grid,.project-grid{grid-template-columns:1fr}
+ .social-card{min-height:125px;padding:18px}
+ .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .skill-card{min-height:130px;padding:17px}
+ .skill-card h3{font-size:1rem}
+ .anime-list{grid-template-columns:1fr}
+ .anime-top strong{font-size:1.15rem}
+ .project-card{min-height:195px}
+ .footer-inner{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.hero-hint{display:none}}
