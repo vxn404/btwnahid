@@ -2,7 +2,7 @@
 /* Original Btwnahid liquid wordmark effect, rebuilt from the supplied site archive. */
 (()=> {
  const hero=document.querySelector('.hero'), wordEl=document.querySelector('.wordmark');
- if(!hero||!wordEl||!window.WebGLRenderingContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(!hero||!wordEl||!window.WebGLRenderingContext)return;
  const canvas=document.createElement('canvas');canvas.className='hero-canvas';canvas.setAttribute('aria-hidden','true');hero.insertBefore(canvas,wordEl);
  const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
  if(!gl){canvas.remove();return}
