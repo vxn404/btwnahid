@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://btwnahid.vercel.app/sitemap.xml
