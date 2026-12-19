@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<title>Avatar Manager — BTWNAHID</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#070707;color:#f4f4f4;font:15px/1.5 Inter,system-ui,sans-serif;display:grid;place-items:center;padding:24px}.panel{width:min(100%,440px);border:1px solid #292929;border-radius:18px;background:#101010;padding:26px}.eyebrow{font-size:11px;letter-spacing:.18em;color:#888}.title{font-size:27px;margin:8px 0 4px}.sub{color:#999;font-size:13px;margin:0 0 22px}label{display:block;font-size:12px;color:#aaa;margin:16px 0 7px}input,select{width:100%;padding:13px 12px;border-radius:10px;border:1px solid #333;background:#080808;color:#fff;font:inherit;outline:none}input:focus,select:focus{border-color:#aaa}button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:#f2f2f2;color:#090909;font-weight:700;font-size:14px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.hint{font-size:11px;color:#777;margin-top:12px}.status{min-height:22px;margin:14px 0 0;font-size:13px;color:#ccc}.back{display:inline-block;color:#888;text-decoration:none;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="panel">
+<p class="eyebrow">BTWNAHID / PRIVATE TOOL</p>
+<h1 class="title">Avatar Manager</h1>
+<p class="sub">Change your website or social profile picture.</p>
+<form id="form">
+<label for="password">Admin password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<label for="slot">Choose profile</label>
+<select id="slot"><option value="website">Website profile picture</option><option value="instagram">Instagram</option><option value="discord">Discord</option><option value="tiktok">TikTok</option><option value="facebook">Facebook</option></select>
+<label for="photo">Choose new picture</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+<p class="hint">JPG, PNG or WEBP · Maximum 1.5 MB</p>
+<button id="save" type="submit">Save picture</button>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</form>
+<a class="back" href="/">← Back to website</a>
+</main>
+<script>
+const form=document.getElementById('form'),button=document.getElementById('save'),status=document.getElementById('status');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();const file=document.getElementById('photo').files[0],password=document.getElementById('password').value;
+ if(!file)return;
+ if(file.size>1.5*1024*1024){status.textContent='Please choose an image under 1.5 MB.';return}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){status.textContent='Use JPG, PNG or WEBP.';return}
+ button.disabled=true;button.textContent='Saving…';status.textContent='Uploading your picture…';
+ try{
+  const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+  const response=await fetch('/api/manage-avatar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password,slot:document.getElementById('slot').value,mime:file.type,image:String(dataUrl).split(',')[1]})});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not save.');
+  status.textContent='Saved! The website will update after Vercel finishes deploying.';document.getElementById('photo').value='';
+ }catch(error){status.textContent=error.message||'Something went wrong.'}
+ finally{button.disabled=false;button.textContent='Save picture'}
+});
+</script>
+</body>
+</html>
