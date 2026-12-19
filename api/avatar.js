@@ -8,30 +8,73 @@ export default async function handler(req, res) {
   const target = profiles[platform];
   if (!target) return res.status(400).json({ error: "Unsupported platform" });
 
+  const decode = (value) => String(value || "")
+    .replace(/&amp;/g, "&")
+    .replace(/&#38;/g, "&")
+    .replace(/\\u0026/gi, "&")
+    .replace(/\\\//g, "/")
+    .replace(/&quot;/g, '"')
+    .trim();
+
+  const getAttribute = (tag, name) => {
+    const match = tag.match(new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(?:"([^"]*)"|\\'([^\\']*)\\'|([^\\s>]+))', "i"));
+    return match ? decode(match[1] || match[2] || match[3] || "") : "";
+  };
+
   try {
     const response = await fetch(target, {
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml"
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9"
       },
-      redirect: "follow"
+      redirect: "follow",
+      signal: AbortSignal.timeout(10000)
     });
-    if (!response.ok) throw new Error("Profile page unavailable");
+    if (!response.ok) throw new Error("Profile page unavailable (" + response.status + ")");
+
     const html = await response.text();
-    const tags = [...html.matchAll(/<meta\b[^>]*(?:property|name)=["'](?:og:image|twitter:image)["'][^>]*>/gi)];
     let image = "";
-    for (const match of tags) {
-      const tag = match[0];
-      const content = tag.match(/content=["']([^"']+)["']/i);
-      if (content && /^https:\/\//i.test(content[1])) {
-        image = content[1].replace(/&amp;/g, "&").replace(/\\u0026/g, "&");
+    const metaTags = html.match(/<meta\\b[^>]*>/gi) || [];
+    const wanted = new Set(["og:image", "og:image:secure_url", "twitter:image", "twitter:image:src"]);
+
+    for (const tag of metaTags) {
+      const key = (getAttribute(tag, "property") || getAttribute(tag, "name")).toLowerCase();
+      const value = getAttribute(tag, "content");
+      if (wanted.has(key) && /^https:\\/\\//i.test(value)) {
+        image = value;
         break;
       }
     }
-    if (!image) throw new Error("Public avatar not exposed by this profile page");
+
+    // Some profile pages expose the avatar in embedded profile JSON instead of OG tags.
+    if (!image && platform === "instagram") {
+      const match = html.match(/"profile_pic_url_hd"\\s*:\\s*"([^"]+)"/i) ||
+                    html.match(/"profile_pic_url"\\s*:\\s*"([^"]+)"/i);
+      if (match) image = decode(match[1]);
+    }
+    if (!image && platform === "tiktok") {
+      const match = html.match(/"avatarLarger"\\s*:\\s*"([^"]+)"/i) ||
+                    html.match(/"avatarMedium"\\s*:\\s*"([^"]+)"/i);
+      if (match) image = decode(match[1]);
+    }
+    if (!image && platform === "facebook") {
+      const match = html.match(/"profilePicLarge"\\s*:\\s*"([^"]+)"/i) ||
+                    html.match(/"profilePicSmall"\\s*:\\s*"([^"]+)"/i);
+      if (match) image = decode(match[1]);
+    }
+
+    image = decode(image);
+    if (!/^https:\\/\\//i.test(image)) throw new Error("Avatar is not publicly exposed");
+
     res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300, stale-while-revalidate=600");
-    return res.status(200).json({ platform, image });
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    return res.status(200).json({ platform, image, updatedAt: new Date().toISOString() });
   } catch (error) {
-    return res.status(502).json({ error: "Could not refresh this profile picture" });
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(502).json({
+      platform,
+      error: "This platform did not provide a public profile picture. The last saved picture will remain visible."
+    });
   }
 }
