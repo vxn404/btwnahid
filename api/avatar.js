@@ -16,9 +16,13 @@ export default async function handler(req, res) {
     .replace(/&quot;/g, '"')
     .trim();
 
-  const getAttribute = (tag, name) => {
-    const match = tag.match(new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(?:"([^"]*)"|\\'([^\\']*)\\'|([^\\s>]+))', "i"));
-    return match ? decode(match[1] || match[2] || match[3] || "") : "";
+  const getAttribute = (tag, wanted) => {
+    for (const match of tag.matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
+      if (match[1].toLowerCase() === wanted.toLowerCase()) {
+        return decode(match[2] || match[3] || match[4] || "");
+      }
+    }
+    return "";
   };
 
   try {
@@ -31,41 +35,40 @@ export default async function handler(req, res) {
       redirect: "follow",
       signal: AbortSignal.timeout(10000)
     });
-    if (!response.ok) throw new Error("Profile page unavailable (" + response.status + ")");
+    if (!response.ok) throw new Error("Profile page unavailable");
 
     const html = await response.text();
     let image = "";
-    const metaTags = html.match(/<meta\\b[^>]*>/gi) || [];
+    const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
     const wanted = new Set(["og:image", "og:image:secure_url", "twitter:image", "twitter:image:src"]);
 
     for (const tag of metaTags) {
       const key = (getAttribute(tag, "property") || getAttribute(tag, "name")).toLowerCase();
       const value = getAttribute(tag, "content");
-      if (wanted.has(key) && /^https:\\/\\//i.test(value)) {
+      if (wanted.has(key) && value.startsWith("https://")) {
         image = value;
         break;
       }
     }
 
-    // Some profile pages expose the avatar in embedded profile JSON instead of OG tags.
     if (!image && platform === "instagram") {
-      const match = html.match(/"profile_pic_url_hd"\\s*:\\s*"([^"]+)"/i) ||
-                    html.match(/"profile_pic_url"\\s*:\\s*"([^"]+)"/i);
+      const match = html.match(/"profile_pic_url_hd"\s*:\s*"([^"]+)"/i) ||
+                    html.match(/"profile_pic_url"\s*:\s*"([^"]+)"/i);
       if (match) image = decode(match[1]);
     }
     if (!image && platform === "tiktok") {
-      const match = html.match(/"avatarLarger"\\s*:\\s*"([^"]+)"/i) ||
-                    html.match(/"avatarMedium"\\s*:\\s*"([^"]+)"/i);
+      const match = html.match(/"avatarLarger"\s*:\s*"([^"]+)"/i) ||
+                    html.match(/"avatarMedium"\s*:\s*"([^"]+)"/i);
       if (match) image = decode(match[1]);
     }
     if (!image && platform === "facebook") {
-      const match = html.match(/"profilePicLarge"\\s*:\\s*"([^"]+)"/i) ||
-                    html.match(/"profilePicSmall"\\s*:\\s*"([^"]+)"/i);
+      const match = html.match(/"profilePicLarge"\s*:\s*"([^"]+)"/i) ||
+                    html.match(/"profilePicSmall"\s*:\s*"([^"]+)"/i);
       if (match) image = decode(match[1]);
     }
 
     image = decode(image);
-    if (!/^https:\\/\\//i.test(image)) throw new Error("Avatar is not publicly exposed");
+    if (!image.startsWith("https://")) throw new Error("Avatar is not publicly exposed");
 
     res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300, stale-while-revalidate=600");
     res.setHeader("Content-Type", "application/json; charset=utf-8");
