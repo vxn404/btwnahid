@@ -82,3 +82,12 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uSize.y*uDpr-gl_FragCoord.y)/uDpr;float t
   window.setInterval(()=>{if(!document.hidden)refreshImage(img);},5*60*1000);
  });
 })();
+/* Saved avatar overrides: manual choices always take priority over live profile lookups. */
+(()=>{
+ let overrides={};
+ const apply=()=>{
+  const map={website:document.querySelector('.hero-pfp img'),instagram:document.querySelector('[data-social-avatar="instagram"]'),discord:document.querySelector('[data-social-avatar="discord"]'),tiktok:document.querySelector('[data-social-avatar="tiktok"]'),facebook:document.querySelector('[data-social-avatar="facebook"]')};
+  Object.entries(map).forEach(([key,img])=>{const src=overrides[key];if(img&&src&&img.getAttribute('src')!==src)img.src=src;});
+ };
+ fetch('/avatar-overrides.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(data=>{overrides=data||{};apply();const observer=new MutationObserver(apply);document.querySelectorAll('.hero-pfp img,[data-social-avatar]').forEach(img=>observer.observe(img,{attributes:true,attributeFilter:['src']}));}).catch(()=>{});
+})();
